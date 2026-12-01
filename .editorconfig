@@ -5928,7 +5928,7 @@ dotnet_diagnostic.CS9399.severity = error
 # CS9400:
 dotnet_diagnostic.CS9400.severity = error
 
-# Rules from assembly: Meziantou.Analyzer, Version=3.0.341.0, Culture=neutral, PublicKeyToken=null
+# Rules from assembly: Meziantou.Analyzer, Version=3.0.343.0, Culture=neutral, PublicKeyToken=null
 
 # MA0001: StringComparison is missing
 dotnet_diagnostic.MA0001.severity = error
@@ -6561,7 +6561,7 @@ dotnet_diagnostic.MA0211.severity = error
 dotnet_diagnostic.MA0213.severity = error
 
 # MA0214: Use 'await' instead of returning the task
-dotnet_diagnostic.MA0214.severity = error
+dotnet_diagnostic.MA0214.severity = none
 
 # MA0215: Return the task instead of awaiting it
 dotnet_diagnostic.MA0215.severity = error
@@ -8775,7 +8775,7 @@ dotnet_diagnostic.SCS0033.severity = none
 # SCS0034: The {0} property must be set.
 dotnet_diagnostic.SCS0034.severity = none
 
-# Rules from assembly: SonarAnalyzer.CSharp, Version=10.36.0.0, Culture=neutral, PublicKeyToken=null
+# Rules from assembly: SonarAnalyzer.CSharp, Version=10.37.0.0, Culture=neutral, PublicKeyToken=null
 
 # S100: Methods and properties should be named in PascalCase
 dotnet_diagnostic.S100.severity = none
@@ -10556,13 +10556,13 @@ dotnet_diagnostic.SA1413.severity = error
 dotnet_diagnostic.SA1414.severity = error
 
 # SA1500: Braces for multi-line statements should not share line
-dotnet_diagnostic.SA1500.severity = none
+dotnet_diagnostic.SA1500.severity = error
 
 # SA1501: Statement should not be on a single line
-dotnet_diagnostic.SA1501.severity = none
+dotnet_diagnostic.SA1501.severity = error
 
 # SA1502: Element should not be on a single line
-dotnet_diagnostic.SA1502.severity = none
+dotnet_diagnostic.SA1502.severity = error
 
 # SA1503: Braces should not be omitted
 dotnet_diagnostic.SA1503.severity = error
@@ -10571,46 +10571,46 @@ dotnet_diagnostic.SA1503.severity = error
 dotnet_diagnostic.SA1504.severity = none
 
 # SA1505: Opening braces should not be followed by blank line
-dotnet_diagnostic.SA1505.severity = none
+dotnet_diagnostic.SA1505.severity = error
 
 # SA1506: Element documentation headers should not be followed by blank line
-dotnet_diagnostic.SA1506.severity = none
+dotnet_diagnostic.SA1506.severity = error
 
 # SA1507: Code should not contain multiple blank lines in a row
-dotnet_diagnostic.SA1507.severity = none
+dotnet_diagnostic.SA1507.severity = error
 
 # SA1508: Closing braces should not be preceded by blank line
-dotnet_diagnostic.SA1508.severity = none
+dotnet_diagnostic.SA1508.severity = error
 
 # SA1509: Opening braces should not be preceded by blank line
-dotnet_diagnostic.SA1509.severity = none
+dotnet_diagnostic.SA1509.severity = error
 
 # SA1510: Chained statement blocks should not be preceded by blank line
-dotnet_diagnostic.SA1510.severity = none
+dotnet_diagnostic.SA1510.severity = error
 
 # SA1511: While-do footer should not be preceded by blank line
-dotnet_diagnostic.SA1511.severity = none
+dotnet_diagnostic.SA1511.severity = error
 
 # SA1512: Single-line comments should not be followed by blank line
-dotnet_diagnostic.SA1512.severity = none
+dotnet_diagnostic.SA1512.severity = error
 
 # SA1513: Closing brace should be followed by blank line
-dotnet_diagnostic.SA1513.severity = none
+dotnet_diagnostic.SA1513.severity = error
 
 # SA1514: Element documentation header should be preceded by blank line
-dotnet_diagnostic.SA1514.severity = none
+dotnet_diagnostic.SA1514.severity = error
 
 # SA1515: Single-line comment should be preceded by blank line
-dotnet_diagnostic.SA1515.severity = none
+dotnet_diagnostic.SA1515.severity = error
 
 # SA1516: Elements should be separated by blank line
-dotnet_diagnostic.SA1516.severity = none
+dotnet_diagnostic.SA1516.severity = error
 
 # SA1517: Code should not contain blank lines at start of file
-dotnet_diagnostic.SA1517.severity = none
+dotnet_diagnostic.SA1517.severity = error
 
 # SA1518: Use line endings correctly at end of file
-dotnet_diagnostic.SA1518.severity = none
+dotnet_diagnostic.SA1518.severity = error
 
 # SA1519: Braces should not be omitted from multi-line child statement
 dotnet_diagnostic.SA1519.severity = error
@@ -10804,11 +10804,17 @@ dotnet_diagnostic.CS1591.severity = none
 # ---------------------------------------------------------------------------
 # ASP.NET Core only discovers public controllers, so CA1515 cannot be satisfied for them
 # ---------------------------------------------------------------------------
-[**/*Controller.cs]
+[{**/Controllers/*.cs,**/*Controller.cs}]
 dotnet_diagnostic.CA1515.severity = none
 
 # ---------------------------------------------------------------------------
 # MVC action parameters must be public, so models bound by public controllers cannot be internal
 # ---------------------------------------------------------------------------
-[samples/**/Models/*.cs]
+[{**/Models/*.cs,**/*Model.cs}]
 dotnet_diagnostic.CA1515.severity = none
+
+# ---------------------------------------------------------------------------
+# Tests should have self-described method names
+# ---------------------------------------------------------------------------
+[{**/Tests/*.cs,**/*Test.cs,**/*Tests.cs}]
+dotnet_diagnostic.CS1591.severity = none
